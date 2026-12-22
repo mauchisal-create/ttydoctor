@@ -1,0 +1,65 @@
+{
+  "kernel": "6.8.0-51-generic",
+  "distro": "ubuntu",
+  "distro_like": [],
+  "is_root": false,
+  "is_wsl": false,
+  "is_container": false,
+  "has_modules_dir": true,
+  "builtin_modules": [],
+  "blacklisted_modules": [],
+  "brltty_running": false,
+  "modemmanager_running": true,
+  "devices": [
+    {
+      "busid": "1-3",
+      "vid": "303a",
+      "pid": "1001",
+      "manufacturer": "Espressif",
+      "product": "USB JTAG/serial debug unit",
+      "interfaces": [
+        {
+          "number": "00",
+          "cls": "02",
+          "subclass": "02",
+          "protocol": "01",
+          "driver": "cdc_acm",
+          "modules": [
+            "cdc_acm"
+          ]
+        },
+        {
+          "number": "01",
+          "cls": "0a",
+          "subclass": "02",
+          "protocol": "00",
+          "driver": "cdc_acm",
+          "modules": []
+        },
+        {
+          "number": "02",
+          "cls": "ff",
+          "subclass": "ff",
+          "protocol": "01",
+          "driver": null,
+          "modules": []
+        }
+      ],
+      "ports": [
+        {
+          "name": "ttyACM0",
+          "node_exists": true,
+          "can_access": true,
+          "group": "dialout",
+          "group_rw": true,
+          "group_in_account": true,
+          "group_in_session": true,
+          "holders": [],
+          "has_by_id": true
+        }
+      ],
+      "brltty_rules": [],
+      "mm_ignored": false
+    }
+  ]
+}

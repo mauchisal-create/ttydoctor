@@ -1,0 +1,49 @@
+{
+  "kernel": "6.8.0-51-generic",
+  "distro": "ubuntu",
+  "distro_like": [],
+  "is_root": false,
+  "is_wsl": false,
+  "is_container": false,
+  "has_modules_dir": true,
+  "builtin_modules": [],
+  "blacklisted_modules": [],
+  "brltty_running": false,
+  "modemmanager_running": false,
+  "devices": [
+    {
+      "busid": "1-2",
+      "vid": "1a86",
+      "pid": "7523",
+      "manufacturer": "QinHeng Electronics",
+      "product": "USB Serial",
+      "interfaces": [
+        {
+          "number": "00",
+          "cls": "ff",
+          "subclass": "01",
+          "protocol": "02",
+          "driver": "ch341",
+          "modules": [
+            "ch341"
+          ]
+        }
+      ],
+      "ports": [
+        {
+          "name": "ttyUSB0",
+          "node_exists": true,
+          "can_access": false,
+          "group": "dialout",
+          "group_rw": true,
+          "group_in_account": false,
+          "group_in_session": false,
+          "holders": [],
+          "has_by_id": true
+        }
+      ],
+      "brltty_rules": [],
+      "mm_ignored": false
+    }
+  ]
+}

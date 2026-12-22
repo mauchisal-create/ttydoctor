@@ -1,0 +1,14 @@
+{
+  "kernel": "6.8.0-51-generic",
+  "distro": "ubuntu",
+  "distro_like": [],
+  "is_root": false,
+  "is_wsl": false,
+  "is_container": false,
+  "has_modules_dir": true,
+  "builtin_modules": [],
+  "blacklisted_modules": [],
+  "brltty_running": false,
+  "modemmanager_running": false,
+  "devices": []
+}

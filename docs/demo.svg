@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 430" width="720" height="430" role="img" aria-label="ttydoctor explains that brltty took a CH340 board" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="14"><rect width="100%" height="100%" rx="10" fill="#0d1117"/><circle cx="26" cy="22" r="6" fill="#ff5f56"/><circle cx="46" cy="22" r="6" fill="#ffbd2e"/><circle cx="66" cy="22" r="6" fill="#27c93f"/>
+<text y="62" xml:space="preserve"><tspan x="24.0" fill="#7ee787" textLength="8.4">$</tspan><tspan x="32.4" fill="#c9d1d9" textLength="84.0"> ttydoctor</tspan></text>
+<text y="82" xml:space="preserve"></text>
+<text y="102" xml:space="preserve"><tspan x="40.8" fill="#ff7b72" textLength="8.4">✗</tspan><tspan x="57.6" fill="#ffffff" font-weight="bold" textLength="117.6">USB 1a86:7523 </tspan><tspan x="175.2" fill="#c9d1d9" textLength="378.0"> CH340 serial adapter (ESP32/Arduino clones) </tspan><tspan x="553.2" fill="#8b949e" textLength="58.8">no port</tspan></text>
+<text y="122" xml:space="preserve"></text>
+<text y="142" xml:space="preserve"><tspan x="40.8" fill="#ff7b72" textLength="201.6">✗ brltty took your board</tspan><tspan x="242.4" fill="#8b949e" textLength="126.0">  USB 1a86:7523</tspan></text>
+<text y="162" xml:space="preserve"><tspan x="24.0" fill="#c9d1d9" textLength="596.4">    brltty drives braille displays. Some displays use the same USB chip</tspan></text>
+<text y="182" xml:space="preserve"><tspan x="24.0" fill="#c9d1d9" textLength="613.2">    (1a86:7523) as your board, so it grabbed the board by mistake and the</tspan></text>
+<text y="202" xml:space="preserve"><tspan x="24.0" fill="#c9d1d9" textLength="235.2">    serial port disappeared.</tspan></text>
+<text y="222" xml:space="preserve"><tspan x="24.0" fill="#e3b341" textLength="579.6">    CAUTION: Do not do this if someone uses a braille display on this</tspan></text>
+<text y="242" xml:space="preserve"><tspan x="24.0" fill="#e3b341" textLength="638.4">    computer. It stops brltty from starting when a USB display is connected.</tspan></text>
+<text y="262" xml:space="preserve"></text>
+<text y="282" xml:space="preserve"><tspan x="74.4" fill="#79c0ff" font-weight="bold" textLength="470.4">$ sudo ln -s /dev/null /etc/udev/rules.d/85-brltty.rules</tspan></text>
+<text y="302" xml:space="preserve"><tspan x="74.4" fill="#79c0ff" font-weight="bold" textLength="260.4">$ sudo udevadm control --reload</tspan></text>
+<text y="322" xml:space="preserve"><tspan x="74.4" fill="#79c0ff" font-weight="bold" textLength="260.4">$ sudo systemctl stop &#x27;brltty*&#x27;</tspan></text>
+<text y="342" xml:space="preserve"></text>
+<text y="362" xml:space="preserve"><tspan x="24.0" fill="#c9d1d9" textLength="352.8">    Unplug the board and plug it in again.</tspan></text>
+<text y="382" xml:space="preserve"></text>
+<text y="402" xml:space="preserve"><tspan x="40.8" fill="#ffffff" font-weight="bold" textLength="134.4">1 problem found.</tspan></text>
+</svg>

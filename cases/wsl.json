@@ -1,0 +1,14 @@
+{
+  "kernel": "5.15.167.4-microsoft-standard-WSL2",
+  "distro": "ubuntu",
+  "distro_like": [],
+  "is_root": false,
+  "is_wsl": true,
+  "is_container": false,
+  "has_modules_dir": true,
+  "builtin_modules": [],
+  "blacklisted_modules": [],
+  "brltty_running": false,
+  "modemmanager_running": false,
+  "devices": []
+}

@@ -1,0 +1,39 @@
+{
+  "kernel": "6.8.0-51-generic",
+  "distro": "ubuntu",
+  "distro_like": [],
+  "is_root": false,
+  "is_wsl": false,
+  "is_container": false,
+  "has_modules_dir": true,
+  "builtin_modules": [],
+  "blacklisted_modules": [],
+  "brltty_running": true,
+  "modemmanager_running": false,
+  "devices": [
+    {
+      "busid": "1-2",
+      "vid": "1a86",
+      "pid": "7523",
+      "manufacturer": "QinHeng Electronics",
+      "product": "USB Serial",
+      "interfaces": [
+        {
+          "number": "00",
+          "cls": "ff",
+          "subclass": "01",
+          "protocol": "02",
+          "driver": "usbfs",
+          "modules": [
+            "ch341"
+          ]
+        }
+      ],
+      "ports": [],
+      "brltty_rules": [
+        "/usr/lib/udev/rules.d/85-brltty.rules"
+      ],
+      "mm_ignored": false
+    }
+  ]
+}

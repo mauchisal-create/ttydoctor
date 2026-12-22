@@ -1,0 +1,35 @@
+{
+  "kernel": "6.12.1-arch1-1",
+  "distro": "arch",
+  "distro_like": [],
+  "is_root": false,
+  "is_wsl": false,
+  "is_container": false,
+  "has_modules_dir": false,
+  "builtin_modules": [],
+  "blacklisted_modules": [],
+  "brltty_running": false,
+  "modemmanager_running": false,
+  "devices": [
+    {
+      "busid": "1-2",
+      "vid": "1a86",
+      "pid": "7523",
+      "manufacturer": "QinHeng Electronics",
+      "product": "USB Serial",
+      "interfaces": [
+        {
+          "number": "00",
+          "cls": "ff",
+          "subclass": "01",
+          "protocol": "02",
+          "driver": null,
+          "modules": []
+        }
+      ],
+      "ports": [],
+      "brltty_rules": [],
+      "mm_ignored": false
+    }
+  ]
+}
