@@ -2,7 +2,7 @@ import pytest
 
 from ttydoctor.checks import diagnose
 from ttydoctor.cli import FlapDetector, main
-from ttydoctor.model import Device, Interface, Port, Snapshot
+from ttydoctor.model import Device, Holder, Interface, Port, Snapshot
 from ttydoctor.render import Renderer
 
 
@@ -67,6 +67,14 @@ def test_control_characters_from_the_device_are_removed():
                  ports=[Port("ttyACM0")])
     snap = Snapshot(devices=[dev])
     assert "\x1b" not in Renderer(color=False).report(snap, diagnose(snap))
+
+
+def test_a_busy_port_is_not_reported_as_fine():
+    snap = Snapshot(devices=[board(holders=[Holder(7, "picocom")])])
+    text = Renderer(color=False).report(snap, diagnose(snap))
+    assert "! /dev/ttyUSB0" in text
+    assert "✓" not in text
+    assert "No blocking problems" not in text
 
 
 def test_flapping_needs_three_drops_in_the_window():

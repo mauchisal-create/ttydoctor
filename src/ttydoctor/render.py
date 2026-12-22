@@ -49,10 +49,12 @@ class Renderer:
     def report(self, snap: Snapshot, findings: List[Finding]) -> str:
         lines = [""]
         broken = {f.subject for f in findings if f.severity == "error"}
+        warned = {f.subject for f in findings if f.severity == "warning"}
         for dev in serial_devices(snap):
             names = [f"/dev/{p.name}" for p in dev.ports] or [f"USB {dev.id}"]
             for name in names:
-                state = "error" if name in broken else "ok"
+                state = ("error" if name in broken else
+                         "warning" if name in warned else "ok")
                 lines.append(f"  {self.paint(ICONS[state], state)} "
                              f"{self.paint(name.ljust(14), 'bold')} "
                              f"{clean(describe(dev))} "
@@ -65,6 +67,9 @@ class Renderer:
         if errors:
             lines.append("  " + self.paint(
                 f"{errors} problem{'s' if errors > 1 else ''} found.", "bold"))
+        elif warned:
+            lines.append("  " + self.paint(
+                "Check the warning above before using the port.", "warning"))
         else:
             lines.append("  " + self.paint("No blocking problems found.", "ok"))
             if not snap.is_root:

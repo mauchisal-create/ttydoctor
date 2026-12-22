@@ -60,7 +60,7 @@ It recognizes CH340, CP210x, FTDI, PL2303, ESP32-S3/C3 native USB, Arduino and R
 
 ## Status
 
-This is version 0.1. A working ESP32 with native USB was checked on a real Linux Mint 22.3 laptop. The failure cases are only tested against simulated systems (a fake `/sys`, `/proc` and `/dev`), so they **still need testing on real boards and distributions**. If it gets your case wrong, please [open an issue](https://github.com/mauchisal-create/ttydoctor/issues) with the output of `ttydoctor --snapshot`. That output has no user names, host names or serial numbers.
+This is version 0.1. A working ESP32 with native USB and a busy port were checked on a real Linux Mint 22.3 computer. The other failure cases are only tested against simulated systems (a fake `/sys`, `/proc` and `/dev`), so they **still need testing on real boards and distributions**. If it gets your case wrong, please [open an issue](https://github.com/mauchisal-create/ttydoctor/issues) with the output of `ttydoctor --snapshot`. That output has no user names, host names or serial numbers.
 
 It only covers USB serial ports, not built-in ones such as `/dev/ttyS0` or the Raspberry Pi GPIO UART.
 

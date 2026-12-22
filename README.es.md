@@ -43,6 +43,6 @@ sudo ttydoctor     # también ve programas de otros usuarios
 
 ## Estado
 
-Es la versión 0.1. Se probó con un ESP32 que funciona bien en una laptop real con Linux Mint 22.3. Las fallas solo se han probado con sistemas simulados y **falta probarlas en placas y distribuciones reales**. Si se equivoca, [abre un issue](https://github.com/mauchisal-create/ttydoctor/issues) con la salida de `ttydoctor --snapshot`, que no incluye nombres de usuario ni números de serie.
+Es la versión 0.1. Se probó con un ESP32 en una computadora real con Linux Mint 22.3, con el puerto libre y ocupado. Las demás fallas solo se han probado con sistemas simulados y **falta probarlas en placas y distribuciones reales**. Si se equivoca, [abre un issue](https://github.com/mauchisal-create/ttydoctor/issues) con la salida de `ttydoctor --snapshot`, que no incluye nombres de usuario ni números de serie.
 
 Licencia [MIT](LICENSE).
