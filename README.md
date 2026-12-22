@@ -2,6 +2,8 @@
 
 **Your ESP32, Arduino or USB-RS485 adapter does not show up on Linux? Run one command and find out why.**
 
+[![tests](https://github.com/mauchisal-create/ttydoctor/actions/workflows/tests.yml/badge.svg)](https://github.com/mauchisal-create/ttydoctor/actions/workflows/tests.yml)
+
 [Español](README.es.md)
 
 ![ttydoctor explains that brltty took a CH340 board, and shows the commands to fix it](docs/demo.svg)
