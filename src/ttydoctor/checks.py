@@ -5,6 +5,7 @@ DEVICE_CHECKS or PORT_CHECKS, and add a case file in cases/.
 """
 
 import os
+import re
 from typing import Iterator, List, Optional
 
 from .model import Device, Finding, Interface, Port, Snapshot
@@ -88,6 +89,21 @@ def check_claimed(snap: Snapshot, dev: Device) -> Iterator[Finding]:
             then="Close that program, then unplug the board and plug it in again.")
 
 
+def _ubuntu_driver_fix(snap: Snapshot) -> List[str]:
+    """Command that installs the serial drivers of an official Ubuntu kernel.
+
+    Up to 6.17 they come in linux-modules-extra. From 7.0 on that package does
+    not exist and linux-modules has them. Kernels from other sources, such as
+    Pop!_OS (6.9.3-76060903-generic), have neither, so suggest nothing.
+    """
+    kernel = re.fullmatch(r"(\d+)\.\d+\.\d+-\d{1,4}-[a-z][a-z0-9-]*", snap.kernel)
+    if not kernel or "ubuntu" not in [snap.distro, *snap.distro_like]:
+        return []
+    if int(kernel[1]) >= 7:
+        return ["sudo apt install --reinstall linux-modules-$(uname -r)"]
+    return ["sudo apt install linux-modules-extra-$(uname -r)"]
+
+
 def check_driver(snap: Snapshot, dev: Device) -> Iterator[Finding]:
     if dev.ports or snap.is_container:
         return
@@ -125,13 +141,13 @@ def check_driver(snap: Snapshot, dev: Device) -> Iterator[Finding]:
             fix=[f"sudo modprobe {module}"],
             then="Unplug the board and plug it in again.")
     else:
-        ubuntu = "ubuntu" in [snap.distro, *snap.distro_like]
+        fix = _ubuntu_driver_fix(snap)
         yield Finding(
             "NO_DRIVER", "error", f"Your kernel does not include {module}",
             f"{dev.id} needs the {module} driver, and it is not installed for "
             f"kernel {snap.kernel}.",
-            fix=["sudo apt install linux-modules-extra-$(uname -r)"] if ubuntu else [],
-            then="Unplug the board and plug it in again." if ubuntu else
+            fix=fix,
+            then="Unplug the board and plug it in again." if fix else
             "Install your distribution's full kernel or extra modules package.")
 
 

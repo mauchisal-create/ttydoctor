@@ -1,3 +1,5 @@
+import pytest
+
 from ttydoctor.checks import diagnose
 from ttydoctor.cli import FlapDetector, main
 from ttydoctor.model import Device, Interface, Port, Snapshot
@@ -8,6 +10,30 @@ def board(**port):
     return Device("1-2", "1a86", "7523",
                   interfaces=[Interface("00", "ff", "01", "02", "ch341", ["ch341"])],
                   ports=[Port("ttyUSB0", **port)])
+
+
+@pytest.mark.parametrize("kernel, distro, like, package", [
+    ("6.8.0-51-generic", "ubuntu", ["debian"], "install linux-modules-extra-"),
+    ("6.17.0-42-generic", "linuxmint", ["ubuntu", "debian"],
+     "install linux-modules-extra-"),
+    ("7.0.0-44-generic", "linuxmint", ["ubuntu", "debian"],
+     "--reinstall linux-modules-$"),
+    ("7.0.0-1014-aws", "ubuntu", ["debian"], "--reinstall linux-modules-$"),
+    ("6.9.3-76060903-generic", "pop", ["ubuntu", "debian"], None),
+    ("6.1.0-28-amd64", "linuxmint", ["debian"], None),  # Mint Debian Edition
+    ("6.12.1-arch1-1", "arch", [], None),
+])
+def test_package_with_the_missing_driver(kernel, distro, like, package):
+    dev = Device("1-2", "1a86", "7523",
+                 interfaces=[Interface("00", "ff", "01", "02")])
+    (finding,) = diagnose(Snapshot(kernel=kernel, distro=distro,
+                                   distro_like=like, devices=[dev]))
+    assert finding.code == "NO_DRIVER"
+    if package:
+        assert package in finding.fix[0]
+    else:
+        assert finding.fix == []
+        assert "distribution" in finding.then
 
 
 def test_never_suggests_joining_the_root_group():

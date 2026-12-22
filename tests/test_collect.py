@@ -7,7 +7,7 @@ import pytest
 from ttydoctor.checks import diagnose
 from ttydoctor.collect import collect, usb_ids
 
-KERNEL = "6.8.0-test"
+KERNEL = "6.8.0-51-generic"
 CH340 = "usb:v1A86p7523d0264dcFFdsc00dp00icFFisc01ip02in00"
 
 
