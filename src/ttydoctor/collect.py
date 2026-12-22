@@ -1,9 +1,3 @@
-"""Read the state of the machine from /sys, /proc, /dev and /etc.
-
-Nothing here opens a serial port: opening one toggles DTR/RTS and resets many
-boards. Nothing here writes, either.
-"""
-
 import os
 import re
 from fnmatch import fnmatchcase
@@ -13,7 +7,6 @@ from typing import Dict, List, Optional
 from .model import Device, Holder, Interface, Port, Snapshot
 from .usbids import SERIAL_MODULES
 
-# From lowest to highest priority: a later file replaces one of the same name.
 UDEV_RULE_DIRS = ("lib/udev/rules.d", "usr/lib/udev/rules.d",
                   "run/udev/rules.d", "etc/udev/rules.d")
 MODPROBE_DIRS = ("lib/modprobe.d", "usr/lib/modprobe.d",
@@ -46,7 +39,6 @@ def _module(name: str) -> str:
 
 
 def _effective_files(root: Path, dirs, suffix: str) -> List[Path]:
-    """Config files after applying the 'same name overrides' rule."""
     found: Dict[str, Path] = {}
     for directory in dirs:
         for path in _listdir(root / directory):
@@ -66,10 +58,6 @@ def _processes(root: Path) -> Dict[int, str]:
 
 
 def _open_ports(root: Path, processes: Dict[int, str]) -> Dict[str, List[Holder]]:
-    """Map /dev/ttyX to the processes that have it open.
-
-    Without root, only the current user's processes are visible.
-    """
     result: Dict[str, List[Holder]] = {}
     for pid, name in processes.items():
         targets = set()
@@ -117,11 +105,6 @@ def _brltty_rules(root: Path) -> List[tuple]:
 
 
 def _rule_matches(lines: List[str], vid: str, pid: str) -> bool:
-    """True if a rule names the device by ID and by nothing narrower.
-
-    Some rules also require a manufacturer or product string. Those only match
-    real braille displays, so they must not be reported.
-    """
     for line in lines:
         if re.search(r"attrs?\{(manufacturer|product)\}", line):
             continue
@@ -142,7 +125,6 @@ def _mm_ignored(root: Path, device_dir: Path) -> bool:
 
 
 def _user_groups() -> set:
-    """Group IDs of the account, which can be newer than the login session."""
     import pwd
 
     try:
@@ -177,7 +159,6 @@ def _collect_port(root: Path, name: str, by_id: set,
 
 
 def _tty_ports(root: Path) -> Dict[str, List[str]]:
-    """Map a USB bus ID such as "1-2" to its tty names."""
     result: Dict[str, List[str]] = {}
     for tty in _listdir(root / "sys/class/tty"):
         if not (tty / "device").exists():
@@ -192,11 +173,10 @@ def _tty_ports(root: Path) -> Dict[str, List[str]]:
 
 
 def usb_ids(root: Path = Path("/")) -> Dict[str, str]:
-    """Cheap listing of what is plugged in: bus ID -> "vid:pid"."""
     result = {}
     for path in _listdir(root / "sys/bus/usb/devices"):
         vid, pid = _read(path / "idVendor"), _read(path / "idProduct")
-        if vid and pid and _read(path / "bDeviceClass") != "09":  # 09 = hub
+        if vid and pid and _read(path / "bDeviceClass") != "09":
             result[path.name] = f"{vid}:{pid}"
     return result
 

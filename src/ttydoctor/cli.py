@@ -1,5 +1,3 @@
-"""Command line interface."""
-
 import argparse
 import json
 import os
@@ -16,13 +14,11 @@ from .model import Device, Snapshot
 from .render import Renderer
 
 POLL_SECONDS = 0.3
-SETTLE_SECONDS = 2.0  # brltty needs a moment to take the port away
+SETTLE_SECONDS = 2.0
 FLAP_COUNT, FLAP_WINDOW = 3, 15.0
 
 
 class FlapDetector:
-    """Notices a device that keeps disconnecting."""
-
     def __init__(self):
         self.drops: Dict[str, List[float]] = {}
 

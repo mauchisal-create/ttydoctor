@@ -1,5 +1,3 @@
-"""Rebuild the starter files in cases/. Real cases can be added by hand."""
-
 import json
 import sys
 from pathlib import Path
@@ -7,7 +5,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
-from ttydoctor.model import Device, Holder, Interface, Port, Snapshot  # noqa: E402
+from ttydoctor.model import Device, Holder, Interface, Port, Snapshot
 
 BASE = dict(kernel="6.8.0-51-generic", distro="ubuntu")
 
@@ -51,8 +49,6 @@ CASES = {
                        ["NO_DRIVER"]),
     "driver-missing-mint": (Snapshot(devices=[ch340(None, modules=())], **MINT),
                             ["NO_DRIVER"]),
-    # Seen on a real laptop: PlatformIO's udev rules already tell ModemManager
-    # to skip the board, so there must be no false alarm.
     "modemmanager-ignored": (Snapshot(modemmanager_running=True, devices=[
         esp32s3([Port("ttyACM0")], mm_ignored=True)], **MINT), []),
     "modemmanager": (Snapshot(modemmanager_running=True,

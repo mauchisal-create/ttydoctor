@@ -1,5 +1,3 @@
-"""Turn a diagnosis into text for the terminal."""
-
 import textwrap
 from typing import List
 
@@ -12,7 +10,6 @@ ICONS = {"error": "✗", "warning": "!", "note": "i", "ok": "✓"}
 
 
 def clean(text: str) -> str:
-    """Drop control characters: USB names come from the device itself."""
     return "".join(c for c in text if c.isprintable())
 
 
@@ -38,7 +35,6 @@ class Renderer:
                       for line in self._wrap("CAUTION: " + f.caution)]
         if f.fix:
             lines.append("")
-            # Commands are never wrapped, so they can be copied.
             lines += ["      " + self.paint("$ " + c, "cmd") for c in f.fix]
             if f.then:
                 lines.append("")

@@ -20,7 +20,7 @@ def board(**port):
      "--reinstall linux-modules-$"),
     ("7.0.0-1014-aws", "ubuntu", ["debian"], "--reinstall linux-modules-$"),
     ("6.9.3-76060903-generic", "pop", ["ubuntu", "debian"], None),
-    ("6.1.0-28-amd64", "linuxmint", ["debian"], None),  # Mint Debian Edition
+    ("6.1.0-28-amd64", "linuxmint", ["debian"], None),
     ("6.12.1-arch1-1", "arch", [], None),
 ])
 def test_package_with_the_missing_driver(kernel, distro, like, package):

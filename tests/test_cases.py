@@ -1,5 +1,3 @@
-"""Every file in cases/ is a saved situation plus the codes it must produce."""
-
 import json
 from pathlib import Path
 
@@ -21,7 +19,7 @@ def test_case(path):
     text = Renderer(color=False).report(snap, findings)
     for finding in findings:
         for command in finding.fix:
-            assert command in text  # commands stay whole, ready to copy
+            assert command in text
 
 
 def test_every_case_has_an_expectation():

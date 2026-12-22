@@ -1,9 +1,3 @@
-"""Known USB serial hardware.
-
-To add a board: run `lsusb`, copy the ID and add a line here.
-"""
-
-# (vid, pid): (description, kernel module)
 SERIAL_CHIPS = {
     ("1a86", "7523"): ("CH340 serial adapter (ESP32/Arduino clones)", "ch341"),
     ("1a86", "7522"): ("CH340K serial adapter", "ch341"),
@@ -25,7 +19,6 @@ SERIAL_CHIPS = {
     ("2e8a", "000c"): ("Raspberry Pi Debug Probe", "cdc_acm"),
 }
 
-# Boards waiting for firmware. They have no serial port, and that is normal.
 BOOTLOADERS = {
     ("2e8a", "0003"): "Raspberry Pi RP2040 in BOOTSEL mode",
     ("2e8a", "000f"): "Raspberry Pi RP2350 in BOOTSEL mode",

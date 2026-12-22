@@ -1,5 +1,3 @@
-"""Run the collector against a fake /sys, /proc, /dev and /etc."""
-
 import os
 
 import pytest
@@ -23,7 +21,6 @@ def link(path, target):
 
 @pytest.fixture
 def root(tmp_path):
-    """A computer with a CH340 plugged in and no driver bound yet."""
     write(tmp_path / "proc/sys/kernel/osrelease", KERNEL)
     write(tmp_path / "etc/os-release", 'NAME="Ubuntu"\nID=ubuntu')
     write(tmp_path / f"lib/modules/{KERNEL}/modules.alias",

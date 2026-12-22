@@ -1,5 +1,3 @@
-"""Drive the watch loop with a scripted USB bus and clock."""
-
 import pytest
 
 from ttydoctor import cli

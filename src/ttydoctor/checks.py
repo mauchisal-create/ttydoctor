@@ -1,9 +1,3 @@
-"""The diagnosis: pure functions from a Snapshot to a list of Findings.
-
-To add a check, write a function that yields Findings, add it to
-DEVICE_CHECKS or PORT_CHECKS, and add a case file in cases/.
-"""
-
 import os
 import re
 from typing import Iterator, List, Optional
@@ -31,9 +25,8 @@ def describe(device: Device) -> str:
 
 
 def _is_serial_interface(device: Device, iface: Interface) -> bool:
-    if iface.cls == "02" and iface.subclass == "02":  # CDC ACM
+    if iface.cls == "02" and iface.subclass == "02":
         return True
-    # Vendor-specific interface of a known adapter, or one a serial module wants
     return iface.cls == "ff" and bool(
         iface.modules or chip_module(device) not in (None, "cdc_acm"))
 
@@ -44,8 +37,6 @@ def serial_devices(snapshot: Snapshot) -> List[Device]:
             or (d.vid, d.pid) in SERIAL_CHIPS
             or any(_is_serial_interface(d, i) for i in d.interfaces)]
 
-
-# --- Device checks: the device is plugged in, but is there a port? ----------
 
 def check_bootloader(snap: Snapshot, dev: Device) -> Iterator[Finding]:
     if (dev.vid, dev.pid) in BOOTLOADERS and not dev.ports:
@@ -67,7 +58,6 @@ def _brltty_fix(files: List[str]) -> List[str]:
 
 
 def check_claimed(snap: Snapshot, dev: Device) -> Iterator[Finding]:
-    """A program took the USB device away from the kernel's serial driver."""
     if dev.ports or not any(i.driver == "usbfs" and _is_serial_interface(dev, i)
                             for i in dev.interfaces):
         return
@@ -90,12 +80,6 @@ def check_claimed(snap: Snapshot, dev: Device) -> Iterator[Finding]:
 
 
 def _ubuntu_driver_fix(snap: Snapshot) -> List[str]:
-    """Command that installs the serial drivers of an official Ubuntu kernel.
-
-    Up to 6.17 they come in linux-modules-extra. From 7.0 on that package does
-    not exist and linux-modules has them. Kernels from other sources, such as
-    Pop!_OS (6.9.3-76060903-generic), have neither, so suggest nothing.
-    """
     kernel = re.fullmatch(r"(\d+)\.\d+\.\d+-\d{1,4}-[a-z][a-z0-9-]*", snap.kernel)
     if not kernel or "ubuntu" not in [snap.distro, *snap.distro_like]:
         return []
@@ -152,9 +136,6 @@ def check_driver(snap: Snapshot, dev: Device) -> Iterator[Finding]:
 
 
 def check_modemmanager(snap: Snapshot, dev: Device) -> Iterator[Finding]:
-    # With its strict filter policy it only probes ports that say they understand
-    # modem commands (class 02, subclass 02, protocol 01). Report only those, to
-    # avoid false alarms.
     if not (snap.modemmanager_running and dev.ports and not dev.mm_ignored):
         return
     if any((i.cls, i.subclass, i.protocol) == ("02", "02", "01")
@@ -170,8 +151,6 @@ def check_modemmanager(snap: Snapshot, dev: Device) -> Iterator[Finding]:
              f"60-ttydoctor-mm-{dev.vid}-{dev.pid}.rules", RELOAD_UDEV],
             then="Unplug the board and plug it in again.")
 
-
-# --- Port checks: there is a port, but can you use it? ----------------------
 
 def check_node(snap: Snapshot, dev: Device, port: Port) -> Iterator[Finding]:
     if port.node_exists:
@@ -194,7 +173,6 @@ def check_permission(snap: Snapshot, dev: Device, port: Port) -> Iterator[Findin
     if not port.node_exists or port.can_access:
         return
     if port.group == "root" or not port.group_rw:
-        # Never suggest joining the root group.
         rule = (f'SUBSYSTEM=="tty", ATTRS{{idVendor}}=="{dev.vid}", '
                 f'ATTRS{{idProduct}}=="{dev.pid}", TAG+="uaccess"')
         yield Finding(

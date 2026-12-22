@@ -1,5 +1,3 @@
-"""Draw docs/demo.svg from the real output for cases/brltty.json."""
-
 import html
 import json
 import re
@@ -9,9 +7,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
-from ttydoctor.checks import diagnose  # noqa: E402
-from ttydoctor.model import Snapshot  # noqa: E402
-from ttydoctor.render import Renderer  # noqa: E402
+from ttydoctor.checks import diagnose
+from ttydoctor.model import Snapshot
+from ttydoctor.render import Renderer
 
 STYLES = {"31": "#ff7b72", "33": "#e3b341", "36": "#79c0ff", "32": "#7ee787",
           "1": "#ffffff", "2": "#8b949e", "1;36": "#79c0ff"}
